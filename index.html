@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIPM Morocco Verification</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+h1 {
+    color: #075c35;
+    font-size: 24px;
+}
+
+p {
+    color: #555;
+}
+
+#reader {
+    width: 100%;
+    margin-top: 20px;
+}
+
+button {
+    background: #075c35;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #eef7f1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ASSOCIATION OF NIGERIAN IMAMS AND PREACHERS TRAINED IN MOROCCO</h1>
+
+<p>Student Application Verification Portal</p>
+
+<h2>Scan QR Code</h2>
+
+<div id="reader"></div>
+
+<div id="result">
+    Waiting for QR Code...
+</div>
+
+</div>
+
+<script>
+
+function onScanSuccess(decodedText) {
+
+    document.getElementById("result").innerHTML =
+        "<strong>QR Code Scanned Successfully</strong><br><br>" +
+        decodedText;
+
+}
+
+function onScanFailure(error) {
+    // Keep scanning
+}
+
+let scanner = new Html5QrcodeScanner(
+    "reader",
+    {
+        fps: 10,
+        qrbox: 250
+    }
+);
+
+scanner.render(onScanSuccess, onScanFailure);
+
+</script>
+
+</body>
+</html>
